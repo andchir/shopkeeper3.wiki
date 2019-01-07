@@ -17,7 +17,7 @@
 * **packageName** - Имя пакета элементов таблицы БД. Например: shop - будет запрошен класс по адресу "/core/components/shop/model/shop/shopcontent.class.php". Рекоммендуется использовать пакет MIGXDB [http://modx.com/extras/package/migx](http://modx.com/extras/package/migx).
 * **migx_configName** - Название конфигурации MIGX, есил используются таблицы созданные в MIGXDB. Нужно для того чтобы знать каким TV соответствуют поля для processTVs и др. По умолчанию название соответствует packageName.
 where - JSON строка для условия WHERE в SQL запросе. Пример: `` &where=`{"template":15}` `` (только поля ресурсов, без TV).
-* **sortby** - Поле для сортировки (только поля ресурсов, без TV). По умолчанию "menuindex". Для сортировки вразнобой использовать &sortby=`RAND()`.
+* **sortby** - Поле для сортировки (только поля ресурсов, без TV). По умолчанию "menuindex". Для сортировки вразнобой использовать `` &sortby=`RAND()` ``.
 * **sortdir** - Направление сортировки. По умолчанию "ASC".
 * **sortbyTV** - Сортировка по TV. Указать имя TV.
 * **sortdirTV** - Направление сортировки по TV (ASC|DESC). По умолчанию "ASC";
