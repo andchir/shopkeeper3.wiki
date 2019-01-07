@@ -190,17 +190,17 @@ context - имя контекста, кэш которого нужно очис
 
 Открыть файл "/core/components/migx/processors/mgr/default/update.php" и сразу после "$object->save()"
 точнее в актуальной версии версии это после
-
+~~~
 if ($object->save() == false) {
     $updateerror = true;
     $errormsg = $modx->lexicon('quip.thread_err_save');
     return;
 }
-
+~~~
 Добавить вызов плагина так:
-
+~~~
 $modx->invokeEvent( 'OnDocFormSave', array( 'id' => $object->get('id'), 'resource' => &$object ) );
-
+~~~
 Сниппет shkOptions
 ------------------
 
@@ -215,10 +215,11 @@ toPlaceholders - отправить вывод в плейсхолдеры (ра
 pl_prefix - Префикс названия плейсхолдера. По умолчанию: shkopt_.
 
 Пример чанка (tpl):
+~~~
 <option value="[[+value]]" [[+selected]]>[[+label]]</option>
-
+~~~
 Пример использования:
-
+~~~
 [[!shkOptions?
 &get=`delivery,payments`
 &post_name=`shk_delivery,payment`
@@ -226,21 +227,23 @@ pl_prefix - Префикс названия плейсхолдера. По ум�
 &pl_prefix=`shkopt_`
 &tpl=`select_option`
 ]]
-
+~~~
 Способ доставки: 
+~~~
 <select name="shk_delivery">
     <option value=""></option>
     [[!+shkopt_delivery]]
 </select>
-
+~~~
 Способ оплаты:
+~~~
 <select name="payment">
     <option value=""></option>
     [[!+shkopt_payments]]
 </select>
-
+~~~
 Для динамического обновления цены доставки в корзине можно использовать такой скрипт:
-
+~~~
 <script type="text/javascript">
 $(document).bind('ready',function(){
     if ( SHK.data.delivery_name ) {
@@ -251,7 +254,7 @@ $(document).bind('ready',function(){
     });
 });
 </script>
-
+~~~
 Мультивалютность
 ----------------
 
@@ -267,22 +270,22 @@ shk3.currency_default - номер валюты в списке по умолч�
 если в списке валют USD под номером 3.
 
 В шаблоне в нужном месте разместить выпадающий список с выбором валют:
-
+~~~
 <select id="site_currency" name="curency">
     <option value="1">руб.</option>
     <option value="2">грн.</option>
     <option value="3">USD</option>
     <option value="4">euro</option>
 </select>
-
+~~~
 Также список валют можно выводить с помощью сниппета "shkOptions".
 
 При выборе валюты все цены будут пересчитаны по соответствующему курсу.
 
 Для пересчета цены в шаблоне страницы товара использовать модификатор "shk_curr_rate":
-
+~~~
 [[!*price:shk_curr_rate]] [[!+shk_currency]]
-
+~~~
 shk_currency - плейсхолдер наименования валюты.
 
 Пример вывода цены в чанке сниппета getProducts при выводе списка товаров:
@@ -333,7 +336,7 @@ Shopkeeper (>=2.3) поддерживает добавление товаров 
 Для создания интерфейса добавления/редактирования товаров использовать можно компонент MIGX.
 
 Пример вывода товаров из отдельно таблицы:
-
+~~~
 [[!getPage?
 &elementClass=`modSnippet`
 &element=`getProducts`
@@ -347,7 +350,7 @@ Shopkeeper (>=2.3) поддерживает добавление товаров 
 <ul class="pages">
 [[!+page.nav]]
 </ul>
-
+~~~
 Пример чанка товара:
 /core/components/shopkeeper3/elements/chunks/ru/product_migxdb.tpl
 
@@ -371,18 +374,18 @@ Shopkeeper (>=2.3) поддерживает добавление товаров 
 Для этого нужно создать две или более формы (<form>) и в поле name=«shk-id» после ID написать имя TV с ценой.
 
 Пример:
-
+~~~
 <input type="hidden" name="shk-id" value="[[*id]]__price2" />
-
+~~~
 При submit формы в корзину добавится цена из TV-параметра (или поля) с именем «price2».
 
 Добавление в корзину данных без создания TV-параметров
 ------------------------------------------------------
 
 Пример:
-
+~~~
 <input type="text" name="test__[[*id]]__add" value="дополнительные данные" />
-
+~~~
 В корзину добавится параметр, который можно выводить в месте вставки плейсхолдера [[+shk_test]] (выведется «дополнительные данные»). 
 
 Сниппет "shk_sitemap" - создание sitemap.xml
@@ -406,26 +409,26 @@ contexts - Контекст, в котором находятся объекты
 Примеры:
 
 1. Только ресурсы (Один или больше контекстов):
-
+~~~
 [[shk_sitemap?
 &packageNames=`modResource`
 &classNames=`modResource`
 ]]
-
+~~~
 2. Ресурсы и товары из отдельной таблицы, два контекста:
-
+~~~
 [[shk_sitemap?
 &packageNames=`modResource,shop`
 &classNames=`modResource,ShopContent`
 &contexts=`web,catalog`
 ]]
-
+~~~
 В данном случае родители товаров (категории каталога) находятся в контексте "catalog".
 
 ---
 
 Пример чанка товара при выводе списка товаров:
-
+~~~
 <div class="product shk-item">
     <div class="product-b">
         <div class="product-descr">
@@ -449,9 +452,9 @@ contexts - Контекст, в котором находятся объекты
         </form>
     </div>
 </div>
-
+~~~
 Вывод списка товаров с помощью сниппетов "getPage" и "getProducts":
-
+~~~
 [[!getPage?
 &elementClass=`modSnippet`
 &element=`getProducts`
@@ -465,10 +468,11 @@ contexts - Контекст, в котором находятся объекты
 <ul class="pages">
 [[!+page.nav]]
 </ul>
-
+~~~
 Оформление заказа с помощью сниппета "FormIt" и хука "shk_fihook"
 -----------------------------------------------------------------
 
+~~~
 [[!FormIt?
 &hooks=`spam,shk_fihook,email,FormItAutoResponder,redirect`
 &submitVar=`order`
@@ -484,8 +488,10 @@ contexts - Контекст, в котором находятся объекты
 &validate=`address:required,fullname:required,email:email:required,phone:required`
 &errTpl=`<br /><span class="error">[[+error]]</span>`
 ]]
-
+~~~
+~~~
 [[$shopOrderForm]]
+~~~
 
 В чанке shopOrderReport доступны плейсхолдеры:
 
