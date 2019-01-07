@@ -124,7 +124,7 @@ cacheId - Идентификатор кэша. По умолчанию "gpCache"
 
 Пример вывода элементов из таблицы "modx_shop_content"
 (см. http://modx-shopkeeper.ru/documentation/modx-revolution/tovaryi-iz-otdelnoj-tabliczyi.html):
-~~
+~~~
 [[!getPage?
 &cache=`1`
 &elementClass=`modSnippet`
