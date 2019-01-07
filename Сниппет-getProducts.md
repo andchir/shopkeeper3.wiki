@@ -56,10 +56,12 @@ cacheId - Идентификатор кэша. По умолчанию "gpCache"
 ~~~
 &tvFilters=`{"price:>=,<=:AND":[200,500]}`
 ~~~
+
 Пример с поиском подстроки:
 ~~~
 &tvFilters=`{"param:LIKE":"%черный%"}`
 ~~~
+
 Поиск по множественным значениям:
 ~~~
 &tvFilters=`{"param:LIKE:OR":["%черный%","%синий%","%зеленый%"]}`
@@ -119,6 +121,7 @@ cacheId - Идентификатор кэша. По умолчанию "gpCache"
 [[!+page.nav]]
 </ul>
 ~~~
+
 Пример вывода элементов из таблицы "modx_shop_content"
 (см. http://modx-shopkeeper.ru/documentation/modx-revolution/tovaryi-iz-otdelnoj-tabliczyi.html):
 ~~
@@ -139,13 +142,15 @@ cacheId - Идентификатор кэша. По умолчанию "gpCache"
 [[!+page.nav]]
 </ul>
 ~~~
+
 Пример вывода с кэшированием, кэшируется для всех страниц:
-~~
+~~~
 [[getProducts@top_products?
 &gp_cache=`1`
 &cacheId=`top_products`
 ]]
-~~
+~~~
+
 Пример вывода с кэшированием, кэшируется для всех страниц + учитывается валюта:
 ~~~
 [[!getProducts@top_products?
