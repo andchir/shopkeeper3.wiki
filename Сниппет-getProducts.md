@@ -10,8 +10,8 @@
 * **tpl_nN** - Имя чанка для каждого N (порядковый номер) элемента. Пример чанка для каждого 4-го элемента: `` &tpl_n4=`tpl4th` ``.
 * **outputSeparator** - Резделитель. По умолчанию - \n (новая строка).
 * **outputSeparator_nN** - Имя чанка для разделителя, который нужно вставить после каждого N элемента.
-    Пример после каждого 2-го элемента: &outputSeparator_n2=`separator2th`.
-    Пример2: &outputSeparator_n2=`@INLINE <br clear="all"><hr>`
+    Пример после каждого 2-го элемента: `` &outputSeparator_n2=`separator2th` ``.
+    Пример2: `` &outputSeparator_n2=`@INLINE <br clear="all"><hr>` ``
 * **outerTpl** - Имя чанка шаблона обертки вывода. Доступен только плейсхолдер ``[[+inner]]``.
 * **className** - Имя класса (объекта) элементов таблицы БД. По умолчанию "modResource".
 * **packageName** - Имя пакета элементов таблицы БД. Например: shop - будет запрошен класс по адресу "/core/components/shop/model/shop/shopcontent.class.php". Рекоммендуется использовать пакет MIGXDB [http://modx.com/extras/package/migx](http://modx.com/extras/package/migx).
