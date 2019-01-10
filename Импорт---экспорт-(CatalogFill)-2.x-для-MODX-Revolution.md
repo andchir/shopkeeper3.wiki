@@ -95,8 +95,6 @@ $cf_config['imp_chk_tvid_val'] = 10; //Проверка соответствия
 
 Имена всех полей таблицы "site_content" (ресурсы) можно посмотреть, например, здесь: [http://bobsguides.com/modx-object-full-reference.html#modResource](http://bobsguides.com/modx-object-full-reference.html#modResource).
 
----
-
 ### Отмена публикации или изменение значения TV для товаров, которых нет в новом прайс-листе
 
 Пример:
@@ -111,3 +109,41 @@ $cf_config['imp_before_change'] = '[{"tv.inventory":0},{}]';
 В данном случае для всех вложенных товаров будет изменено значение TV-параметра "Кол-во на складе" (inventory) на "0".
 При импорте если старых товаров нет в новом прайс-листе, они так и останутся с нулевым значением.
 
+## Импорт товаров из XML
+
+Для импорта товаров из XML-файла в конфигурационный файл нужно скопировать кусок XML (один товар) со структурой и указать названия полей. Для TV параметров (доп.полей) указывать ID TV с префиксом "tv".
+
+Пример:
+~~~
+$cf_config['imp_xml_structure'] = <<<EOF
+<Good>
+    <Kod>tv8</Kod>
+    <Name>pagetitle</Name>
+    <Options>
+        <Stock>tv5</Stock>
+        <Image>tv2</Image>
+    </Options>
+    <Prices>
+        <RegularPrice>tv1</RegularPrice>
+        <OldPrice>tv20</OldPrice>
+    </Prices>
+</Good>
+EOF;
+~~~
+Здесь "pagetitle" - это наименование товара. Остальные поля это TV-параметры.
+
+Если товары находятся дальше первого уровня вложенности, можно указать вложенность в параметре ``$cf_config['imp_xml_itemsparent_path']``.  
+Пример:
+~~~
+$cf_config['imp_xml_itemsparent_path'] = '/catalog/shop/offers';
+~~~
+
+---
+
+При необходимости добавить в файл .htaccess (сервер Apache) строки чтобы снять ограничения:
+
+php_value memory_limit 128M  
+php_value upload_max_filesize 15M  
+php_value post_max_size 15M  
+php_value max_input_time 1200  
+php_value max_execution_time 1200  
