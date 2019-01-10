@@ -140,7 +140,7 @@ $cf_config['imp_xml_itemsparent_path'] = '/catalog/shop/offers';
 
 ---
 
-При необходимости добавить в файл .htaccess (сервер Apache) строки чтобы снять ограничения:
+При необходимости добавить в файл ``.htaccess`` (сервер Apache) строки, чтобы снять ограничения:
 
 php_value memory_limit 128M  
 php_value upload_max_filesize 15M  
