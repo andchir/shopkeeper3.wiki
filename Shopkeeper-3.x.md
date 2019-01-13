@@ -6,6 +6,9 @@
 Компонент в репозитори MODX:  
 [https://modx.com/extras/package/shopkeeper3](https://modx.com/extras/package/shopkeeper3)
 
+GitHub:   
+[https://github.com/andchir/shopkeeper3](https://github.com/andchir/shopkeeper3)
+
 Параметры
 ---------
 
