@@ -3,6 +3,9 @@
 
 Сниппет выводит корзину товаров на сайте. Товары в корзину можно добавлять без JavaScript.
 
+Компонент в репозитори MODX:  
+[https://modx.com/extras/package/shopkeeper3](https://modx.com/extras/package/shopkeeper3)
+
 Параметры
 ---------
 
