@@ -236,7 +236,7 @@ function tm_onFilterAfter( total, pageCount, onPageLimit ){
 //Filters initialization
 $(document).ready(function(){ tmFilters.init(); } );
 </script>
-~~
+~~~
 
 Пример 1. Простая фильтрация с чекбоксами (множественный выбор).
 ~~~
