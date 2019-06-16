@@ -43,9 +43,12 @@ SHK.fillCart($('.shk-item form'));
 <script>
 $(document).bind('ready',function() {
     $('li.last a','#menu').click(function() {
-        SHK.showHelper(this,'Вы уверены, что хотите очистить корзину?',true,function(){SHK.emptyCart(); $('#shk_prodHelper').remove();});
+        SHK.showHelper(this,'Вы уверены, что хотите очистить корзину?', true, function(){
+            SHK.emptyCart();
+            $('#shk_prodHelper').remove();
+        });
         return false;
-    })
+    });
 </script>
 ~~~
 
