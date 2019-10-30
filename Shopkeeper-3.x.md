@@ -325,9 +325,11 @@ shk_currency - плейсхолдер наименования валюты.
 [[*param1:replace=`[[+id]]==[[*id]]`]]
 ~~~
 
-Контроллер параметров вывода: ``core/model/modx/processors/element/tv/renders/mgr/properties/``
-Параметры вывода: ``manager/templates/default/element/tv/renders/properties/``
-Контроллеры вывода: ``core/model/modx/processors/element/tv/renders/web/output/``
+Для удобного ввода параметров используйте доп. параметр с типом ввода "param-edit".
+
+Контроллер параметров вывода: ``core/model/modx/processors/element/tv/renders/mgr/properties/``  
+Параметры вывода: ``manager/templates/default/element/tv/renders/properties/``  
+Контроллеры вывода: ``core/model/modx/processors/element/tv/renders/web/output/``  
 
 Товары из отдельной таблицы
 ---------------------------
